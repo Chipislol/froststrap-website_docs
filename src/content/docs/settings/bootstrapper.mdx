@@ -1,0 +1,97 @@
+---
+title: Bootstrapper
+sidebar_position: 1
+---
+
+# Bootstrapper
+
+Open **Settings → Bootstrapper** to change how Froststrap prepares Roblox before you play. Click **Save** when you're done.
+
+## Instance Launch Confirmation
+
+If Roblox Player is already running, Froststrap asks before starting another Player session. Keep this enabled to avoid accidentally interrupting your current game.
+
+This setting is enabled by default.
+
+## Virtual Display (macOS)
+
+**Virtual Display** is an experimental option intended to provide a virtual screen for Roblox to use for VSync. It is only shown on macOS.
+
+You can configure the following options:
+
+- **Name:** the name used to identify the virtual screen.
+- **Width** and **Height:** the screen dimensions. Leave them at `0` to use the defaults.
+- **Refresh rates:** the refresh rate modes offered by the virtual screen. Enter a rate in Hz and click **Add** to add it. Use **Remove** to delete a rate from the list.
+
+The default list contains 24, 25, 30, 60, 120, 144 and 240 Hz. The first time you enable the feature, Froststrap asks you to generate a display identity. Canceling that step leaves the feature disabled.
+
+> This feature is experimental. It does not guarantee that Roblox will run at a particular frame rate.
+
+Froststrap creates the virtual screen when it launches Roblox and removes it when Froststrap closes. If you remove every refresh rate, it uses 60 Hz.
+
+## Close Crash Handler (Windows)
+
+**Close Crash Handler** is intended to stop Roblox's separate crash handler process when launching the game. Use it only if you want to avoid keeping that extra process running.
+
+When this is on, Froststrap closes the crash handler about 20 seconds after Roblox Player starts. Froststrap also always closes it while installing or updating Roblox.
+
+## Background Updates (Windows)
+
+**Background Updates** lets Froststrap start an eligible Roblox Player update in a separate process while launching the installed version. Use it if you would rather play than wait for an update to finish.
+
+Froststrap needs at least 3 GB of free storage space. It also checks the installed and available versions. A first installation, required repair or downgrade cannot use this normal background-update path. Private channel enrollment is also excluded.
+
+> If you have a slow connection, consider leaving this disabled. Downloading an update while playing can compete with your game for bandwidth.
+
+## Froststrap Account Permissions
+
+This option lets Froststrap load the Roblox authentication cookie so it can make authenticated requests to Roblox APIs. It is disabled by default.
+
+Leave it off if you do not need features that require authenticated Roblox API access. For more details, click **What will Froststrap access?** in the setting description.
+
+> Your authentication cookie is sensitive. Do not share it with other people.
+
+## Soft Key (Windows)
+
+**Soft Key** changes how opposing movement keys are handled while Roblox has keyboard focus. It is useful if you prefer one direction to take priority when two opposite movement keys are pressed.
+
+Use **Keybinding Profile** to select your movement layout: `WASD`, `AZERTY`, `ESDF` or `ArrowKeys` (the enum also has the display name **Arrow Keys**).
+
+## Enable BetterMatchmaking
+
+This option lets Froststrap try to select a server for ordinary game joins. It uses geographical distance to help rank server regions rather than guaranteeing the lowest ping.
+
+With **Preferred Region**, choose a region yourself or leave it set to **Auto**. If Froststrap cannot find a server in your chosen region, it tries automatic selection instead. A canceled matchmaking search can fall back to the original join.
+
+Use this if you prefer to try joining servers in a particular region. It does not guarantee that a server in that region is available.
+
+## App Storage Settings
+
+These options control preferences stored by Roblox itself. Froststrap reapplies them during Player join preparation.
+
+- **Roblox app theme:** choose **Light** or **Dark** to set the Roblox app theme. **Default** leaves the stored theme unchanged.
+- **Let Roblox run in the background:** changes Roblox's startup and minimize-to-tray preferences. Turning it off also asks the client registration provider to remove its startup entry.
+
+Roblox uses these preferences on Windows (system tray) and macOS (menu bar). On Linux, Sober runs the Android version of Roblox, so they likely have no effect there.
+
+## Froststrap Cleaner
+
+Use **Froststrap Cleaner** to remove old files and recover storage space. By default, **File Deletion Schedule** is set to **Never**, which disables cleaning.
+
+Choose how old files must be before they can be deleted:
+
+| Option | File age |
+| :-- | :-- |
+| Never | Cleaning is disabled |
+| After 1 day | 1 day |
+| After 1 week | 7 days |
+| After 1 month | 30 days |
+| After 2 months | 60 days |
+
+The schedule uses file creation time, not the last time you opened the file. Select which groups to clean:
+
+- **Cache:** Roblox Player's cache files.
+- **Logs Menu:** Roblox Player's log files.
+- **Froststrap Logs:** Froststrap's own log files.
+
+> Cleaning deletes files. Keep recent logs if you are investigating a problem or preparing a bug report.

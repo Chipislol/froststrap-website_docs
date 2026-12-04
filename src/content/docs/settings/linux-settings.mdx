@@ -1,0 +1,86 @@
+---
+title: Linux Settings
+sidebar_position: 5
+---
+
+# Linux Settings
+
+Open **Settings → Linux Settings** to configure the Linux clients. Roblox Player uses [Sober](https://sober.vinegarhq.org), while Roblox Studio runs through Wine. Their settings are separated into **Sober** and **Studio** sections.
+
+The Sober options appear only when Froststrap has loaded the player's settings successfully. The Studio options are shown on Linux, with **Advanced Wine Settings** available only when Froststrap detects the Wine executable and its prefix.
+
+## Sober
+
+These options change the settings in Sober's `config.json` through Froststrap.
+
+| Setting | What it does |
+| :- | :- |
+| Allow Gamepad Permission | Lets Sober request permission to receive controller input. Use it with devices such as the Steam Deck. |
+| Enable GameMode | Enables Sober's [GameMode](https://github.com/FeralInteractive/gamemode) integration for system optimizations during play. |
+| HiDPI Display Scaling Support | Enables Sober's high-DPI scaling option. Try it on a high-resolution display. |
+| Touch Input Mode | Switches Sober's touch input mode on or off. Try it when playing on a touchscreen. |
+| Use Console Experience | Requests the console-style Roblox interface instead of the desktop interface. |
+| Force Legacy OpenGL Rendering | Requests OpenGL instead of the usual Vulkan rendering path. Try it when investigating Vulkan graphics issues. |
+
+Froststrap passes these choices to Sober. The actual behavior depends on the installed Sober version and your system.
+
+## Advanced Wine Settings
+
+Click **Advanced Wine Settings** to open Wine's configuration utility (`winecfg`). Froststrap opens it using the Wine prefix it manages for Studio, not an arbitrary system Wine installation.
+
+> Changing Wine settings can affect how Studio runs. Leave them unchanged unless you have a reason to adjust them.
+
+## Web Pages
+
+**Web Pages** controls whether Froststrap sets up the Microsoft Edge WebView2 runtime in the Studio Wine environment. Studio uses web-based components for parts of its interface and signing in.
+
+Turn it on if you need those components. Froststrap checks the runtime's installation state when preparing Studio. Turning it off requests removal if WebView2 is installed.
+
+## Graphics Renderer
+
+**Graphics Renderer** selects the renderer Froststrap configures for Studio under Wine.
+
+| Option | What Froststrap configures |
+| :- | :- |
+| DXVK | Selects D3D11 and installs DXVK components for Studio. |
+| D3D11 | Selects Direct3D 11 without the DXVK components installed by Froststrap. |
+| D3D11FL10 | Selects the Direct3D 11 feature-level-10 renderer. |
+| Vulkan | Selects the Vulkan renderer. |
+| OpenGL | Selects the OpenGL renderer. |
+
+DXVK is the default stored in Froststrap's settings. Try another renderer if Studio has rendering issues. Froststrap sets the renderer preference and disables the other renderer flags during Wine setup. It also removes its DXVK DLLs when a different renderer is selected.
+
+> These choices apply to Studio, not Sober. They do not guarantee that a renderer will work with your graphics hardware or drivers.
+
+## Virtual Desktops
+
+Turn on **Virtual Desktops** to launch Studio inside a separate Wine virtual desktop. Enter the resolution in the form `1920x1080`. Froststrap fills in that value when enabling the setting without an existing resolution.
+
+This can help when you want Studio to stay within a fixed-size window. Turning the option off clears the stored virtual desktop resolution.
+
+## Launcher Command
+
+**Launcher Command** lets you customize the command passed to Wine when Studio starts. Froststrap replaces `%command%` with Studio's launch command, including the virtual desktop command if enabled.
+
+The field shows `gamescope -- %command%` as an example.
+
+> Froststrap always starts Wine itself and passes this command to Wine, so Linux programs like `gamescope` can't wrap Studio this way yet.
+
+Leave this field empty if you do not need a custom command.
+
+## Game Mode and Debug Mode
+
+- **Game Mode:** requests system performance optimizations for Studio if GameMode is available. It is separate from Sober's **Enable GameMode** option.
+- **Debug Mode:** sets a more verbose Wine logging configuration when Studio starts. Use it when investigating a launch problem. It doesn't change DXVK's log level, which stays at `warn` when the DXVK renderer is selected.
+
+## Environment Variables
+
+**Environment Variables** lets you pass extra environment variables to Studio's Wine process.
+
+1. Click **+ Add Variable**.
+2. Enter the variable name in **Variable** and its contents in **Value**.
+3. Use the remove control beside an entry to delete it from the list.
+
+Froststrap passes these variables to Wine at launch. An entry with the same name as a built-in launcher variable can override that value.
+
+> Only add variables you understand. Incorrect values may stop Studio from starting or change its behavior.

@@ -1,0 +1,116 @@
+---
+title: Deployment
+sidebar_position: 2
+---
+
+# Deployment
+
+Open **Settings → Deployment** to manage Froststrap updates, Roblox installations and version selection. Use **Save** after changing regular settings. Import, export and reset have their own buttons.
+
+## Froststrap updates
+
+- **Automatically Update Froststrap:** enables automatic update checks for supported installations. Stable releases are selected by default. Turn it off if you prefer to check manually.
+- **Update to Pre-releases:** includes test releases as well as stable releases. Enabling it also enables automatic update checks. Leave it off if you prefer stable releases only.
+- **Check for Froststrap Updates:** click **Check for Updates** to check manually, even when automatic updates are off. If a supported installation finds an update, Froststrap asks before downloading it and restarting.
+
+The automatic updater skips CI builds, installations not managed by its updater and launches where Roblox is being started. The manual check also requires an installation supported by the updater.
+
+If you installed Froststrap with a Linux package manager (`.deb`, `.rpm`, the AUR or Nix), these options don't apply. Update Froststrap through your package manager instead.
+
+## Test Mode
+
+**Test Mode** helps you try settings over and over. While it's on, Settings opens again automatically each time Roblox closes. The first time you enable it, Froststrap asks for confirmation.
+
+To start Roblox from Settings, use **Save and Launch**. Test Mode stays on through these restarts until you turn it off.
+
+## Storage Location (Windows and macOS)
+
+**Storage Location** moves Roblox version files and cached downloads to another drive or folder. Froststrap leaves links at the original paths so it can still find the data.
+
+Close Roblox, enter or browse to the new folder, click **Move Storage** and confirm the move. This is useful if your usual drive is running out of space.
+
+> Choose a destination that does not already contain data in the corresponding version and download folders. Moving storage is not the same as exporting your settings.
+
+## Roblox Upgrades (Windows and macOS)
+
+Turn off **Roblox Upgrades** if you want to prevent a normal update from replacing an existing Roblox installation. Froststrap's installer checks this setting before installing an update.
+
+When an update is available and this is off, Froststrap skips the update and launches the version you already have. If that version's folder is missing, Froststrap warns you and installs the update anyway, since there's nothing to launch otherwise. The setting is unavailable when no supported Roblox installation is detected.
+
+> Roblox may refuse to let you join games on an outdated version. Turn upgrades back on when you want normal updates again.
+
+On Linux, **Automatically Update Sober** separately controls whether Froststrap runs Sober's update operation. It does not control Froststrap's own updates.
+
+## Force Roblox Reinstallation
+
+Enable **Force Roblox Reinstallation** if you want Froststrap to perform a clean installation on the next launch. It marks the installation for a reinstall. The flag is cleared after a successful deployment installation or when the applicable client resets its installed packages.
+
+Use this if your existing installation needs repair. Leave **Roblox Upgrades** enabled when trying to reinstall a native Roblox client.
+
+## Player Channel and Studio Channel
+
+A deployment channel determines which Roblox release Froststrap asks for when resolving a version. **Player Channel** is shown on Windows and macOS. **Studio Channel** controls the separate Studio deployment.
+
+The default channel is `production`. The names `live` and `zlive` are saved as `production` when entered in Settings.
+
+To change a channel, enter its name in the appropriate field. Froststrap attempts to fetch deployment information and displays the version, version identifier and timestamp when available. Use a different channel only if you have a reason to test it.
+
+> A channel may be private, unavailable or outdated. Froststrap can return to `production` when a selected channel cannot be accessed.
+
+## Automatic Channel Change Action
+
+Choose what Froststrap should do when a launch requests a different channel:
+
+| Option | What it does |
+| :-- | :-- |
+| Change automatically | Accepts the channel enrollment without asking. |
+| Always prompt | Asks before accepting a different channel requested by a launch. This is the default. |
+| Never change | Ignores automatic channel enrollment requests. |
+
+**Never change** does not prevent every possible channel change. The version resolver can return to the default channel when the selected channel is missing or unauthorized.
+
+## Override Player Version and Override Studio Version
+
+A channel selects a release, while a version override selects a particular build.
+
+**Override Player Version** is shown on Windows and macOS. **Override Studio Version** is in the Studio section. Enabling an override disables the corresponding channel input.
+
+Enter a **Version Hash** in the form `version-xxxxxxxxxxxxxxxx`, using 16 hexadecimal characters after `version-`. Froststrap checks whether the version is available from Roblox. You can also click **Show Available Versions** under **Available Version Hashes** to open the version browser.
+
+Player version validation also rejects banned builds and builds older than one year. If an enabled Player override fails validation during version resolution, Froststrap clears it and continues with normal version selection. Studio does not use those same age and ban checks in its settings validator.
+
+Use an override to test a specific build rather than following a channel's latest version. Disable the override to restore ordinary channel selection.
+
+> An available version is not necessarily a working version. Do not assume that Roblox will let you use an older build.
+
+## Static Directory
+
+**Static Directory** changes the installation path from a folder named after a particular build, such as `version-xxxxxxxxxxxxxxxx`, to a fixed folder named after the client binary type.
+
+This is useful if another tool needs a consistent installation path. It does not pin a version or disable updates.
+
+This works for Roblox Player and Studio on Windows and macOS. On Linux it only affects Studio, because Roblox Player runs through Sober, which manages its own files.
+
+## Multi-threaded Download
+
+**Multi-threaded Download** controls the number of concurrent package downloads in the deployment installer. The default is `3`. A value of zero or less is treated as one by that installer.
+
+A lower value is useful if you want fewer downloads running at once. The setting description says that on Linux this affects Studio only.
+
+## Import Settings
+
+Click **Import Settings** and select a Froststrap settings JSON file. Froststrap copies the file over its current settings file, reloads it and refreshes the settings pages.
+
+> Importing replaces the existing settings rather than merging them. Export your current settings first if you want a backup. Use a settings file from a trusted source.
+
+## Export Settings
+
+Click **Export Settings**, choose a location and save the file. Froststrap saves the current settings and copies its settings file to the selected location. The suggested filename is `Settings.json`.
+
+Use this to keep a backup or transfer your settings to another installation. It does not copy installed Roblox versions, mod files, separate FastFlag files or other data outside the settings file.
+
+## Reset Settings to Default
+
+Click **Reset Settings to Default** to replace the current settings object with a fresh one and save it immediately. Froststrap also refreshes the settings pages.
+
+> This action does not ask for confirmation in the reviewed view model. Export your settings first if you want to restore them later. It resets the settings file, not every file in your Froststrap installation.

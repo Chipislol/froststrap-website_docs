@@ -1,0 +1,70 @@
+---
+title: Quick Play
+sidebar_position: 2
+---
+
+# Quick Play
+
+Open **Settings → Quick Play** to find games and launch them without visiting the Roblox website first.
+
+## Game lists
+
+Quick Play has three tabs:
+
+| Tab | What it shows |
+| :- | :- |
+| Continue Playing | Games from Froststrap's saved game history, combined with recently played games from Roblox when an account is selected. |
+| Recommended | Games recommended by Roblox for the selected account. |
+| Favorites | Games favorited by the selected account. |
+
+**Recommended** and **Favorites** require an active account in **Account Manager**. **Continue Playing** can also show locally tracked games without an account selected.
+
+Games marked **Tracked** come from Froststrap's local history. Games marked **Roblox API** come from Roblox's recent game information.
+
+## Joining a game
+
+Enter a game name or place ID in the search box. You can also paste a supported Roblox game link. Select the matching game if you're searching by name.
+
+Click the play button to launch it. If you know the ID of a particular server, enter it in **Server ID (Optional)** before joining. Leave the field empty to join without targeting a particular server.
+
+## Game actions
+
+Click a game card to open its menu:
+
+| Action | What it does |
+| :- | :- |
+| Join Game | Launches the game normally. |
+| Rejoin Last Server | Attempts to join the last recorded server for that game, if a server ID is available. Otherwise, launches the game normally. |
+| Join Best Region | Searches for a suitable server using Froststrap's region selection logic. |
+| Tracked Servers (with a count) | Opens the server history for a locally tracked game. |
+| Roblox Servers | Opens the Roblox server browser for that game. |
+| Private Servers | Opens the private server browser. Requires an active account. |
+| View Subplaces | Opens the list of places within the game so you can select one to join. |
+| Visit Page | Opens the game's Roblox website page. |
+
+Not every action is available for every game. For example, **Tracked Servers** is only shown for locally tracked games.
+
+## Join Best Region
+
+Select an account in **Account Manager** to use **Join Best Region**. You can also click the globe button next to the play button after selecting a game.
+
+Froststrap first tries your preferred region, if one is set. You can set it under **Enable BetterMatchmaking** in **Settings → Bootstrapper** (see [Bootstrapper settings](/docs/settings/bootstrapper#enable-bettermatchmaking)). If that fails or the preference is **Auto**, it looks for a server in nearby regions.
+
+> This does not guarantee the lowest ping or that a suitable server will be found. A server from your history might also be unavailable when you try to rejoin it.
+
+## Browsing Roblox servers
+
+Choose **Roblox Servers** from a game's menu to see its public servers. This replaces the old **Region Selector** page.
+
+- **Region:** show servers from one region only, or leave it on **All**.
+- **Sort Order:** keep the **Default** order, or sort by **Newest first** or **Oldest first**.
+- **Load More** fetches the next page of servers, and the refresh button reloads the list.
+- Each server shows its region, uptime and server ID (job ID). Click **Join** to enter that server.
+
+For the most reliable results, sign in through **Account Manager** first. A server can still fill up or close before you join it.
+
+## Private servers and subplaces
+
+Use **Private Servers** to view private server options for the selected game. Select an active account first. You can also open this browser using the lock button next to the search field.
+
+Use **View Subplaces** to browse places within an experience. Select a place to join it directly. Roblox still determines whether your account can enter that place or server.

@@ -1,0 +1,87 @@
+---
+title: FastFlag Settings
+sidebar_position: 1
+---
+
+# FastFlag Settings
+
+FastFlags are settings that control parts of the Roblox engine. Froststrap provides presets so you can adjust some of them without entering flag names yourself.
+
+Open **Settings → FastFlag Settings** to find these options. Click **Save** in Settings when you are done.
+
+> Roblox limits which FastFlags can be changed locally. A setting may stop working if Roblox removes its flags from the [allowlist](./allowlist).
+
+## Managing FastFlags
+
+- **FastFlag Editor:** opens the [editor](./fastflag-editor), where you can manage individual flags.
+- **Allow Froststrap to Manage FastFlags:** controls whether Froststrap applies its managed FastFlag configuration. It is enabled by default. Turn it off when troubleshooting your configuration. The native modification code removes the client's `ClientAppSettings.json` when this option is off; it does not clear your list in the editor.
+- **Reset Everything to Default:** clears the entire current FastFlag list, including custom entries, not just the presets. Turning the switch back off restores the list captured before the reset while the same settings view model retains it.
+
+> Export your flags or save a profile before resetting them. Resetting removes your custom values too.
+
+> On Linux, Froststrap copies your FastFlags into Sober's settings every time you save them, even when this option is off.
+
+## Anti-Aliasing Quality (MSAA)
+
+MSAA helps smooth rough edges on objects. Higher levels can make edges look smoother but may reduce performance.
+
+The choices are **0x (Default)**, **1x**, **2x**, and **4x**. Select **0x (Default)** to remove the override. Try a lower level if Roblox runs slowly, or a higher level if you prefer smoother edges.
+
+## Pause Voxelizer
+
+This option turns on a flag that disables baked shadows. Try it if you want to reduce the work Roblox does for lighting.
+
+> Lighting may look incorrect in some games.
+
+## Gray Sky
+
+Replaces the normal sky with a flat gray sky. Use it if you prefer a simpler background. Games with their own skybox may not be affected.
+
+## Disable Grass
+
+Turns off Roblox's built-in grass by setting its grass-related flags to zero. It does not remove grass made by game developers using their own assets.
+
+## Mesh Details
+
+Turn this on to adjust mesh detail. Enabling it starts the slider at the middle range (level 5). Move the slider toward **Performance** for simpler meshes or **Quality** for more detail. Turning the switch off removes all four mesh-detail overrides.
+
+## Preserve Rendering Quality With Display Scaling
+
+Windows display scaling can cause Roblox to render at a lower resolution. Enable this option to request that Roblox keep its rendering quality instead. It may help if Roblox looks blurry on a scaled Windows display.
+
+This option is meant for Windows display scaling. On Linux, use Sober's **HiDPI Display Scaling Support** option in [Linux Settings](/docs/settings/linux-settings) instead.
+
+## Rendering Mode
+
+Choose the graphics API Roblox should prefer. Froststrap offers these choices:
+
+- **Direct3D 11 (Default):** the default choice shown on Windows and Linux.
+- **Metal (Default):** the default choice shown on macOS.
+- **Direct3D 11:** an additional choice shown on macOS.
+- **Vulkan** and **OpenGL:** alternative rendering APIs.
+
+The default choice clears the rendering API overrides. Other choices set the corresponding preference flag. Try another mode if you are troubleshooting graphics problems, and return to the default if it does not help.
+
+Which modes can work depends on your system:
+
+| System | Modes Roblox can use |
+| :- | :- |
+| Windows | Direct3D 11, Vulkan and OpenGL |
+| macOS | Metal and OpenGL. Roblox for Mac doesn't include Direct3D 11 or Vulkan support, so those choices won't work |
+| Linux (Sober) | Sober uses Vulkan and picks its own renderer. To switch to OpenGL, use **Force Legacy OpenGL Rendering** in [Linux Settings](/docs/settings/linux-settings) instead |
+
+> A mode that Roblox supports can still fail on your graphics card or drivers. Switch back to the default if Roblox won't start.
+
+## Override Graphics Quality Level
+
+Choose a level from **Level 1** through **Level 21**, or select **Disabled** to remove the override. Lower levels request simpler graphics; higher levels request more detail. When the override works, Froststrap's UI notes that the in-game graphics slider controls render distance rather than the locked quality level.
+
+> This option uses `DFIntDebugFRMQualityLevelOverride`, which has never worked reliably and lately fails for more people. Froststrap can't fix it on its side. A Roblox staff member has also said Roblox may remove this flag's effect in the future ([details](https://devforum.roblox.com/t/frmqualityoverride-fastflag-bug-in-relation-to-the-recent-update-to-quality-settings/4978988/3)).
+
+## Texture Quality
+
+Choose **Lowest**, **Low**, **Medium**, or **High (Default)**. The first three set a texture-quality override; **High (Default)** removes both flags used by the override. Lower settings can help if you prefer less detailed textures. The setting can also affect how the game's interface looks.
+
+## What's next?
+
+Use the [FastFlag Editor](./fastflag-editor) to manage individual flags, or save a reusable configuration with [Fast Flag Profiles](./fast-flag-profiles).

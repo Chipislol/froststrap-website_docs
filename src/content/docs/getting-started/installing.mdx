@@ -1,0 +1,65 @@
+---
+title: Installing Froststrap
+sidebar_position: 1
+---
+
+# Installing Froststrap
+
+This page shows how to install Froststrap on each supported system.
+
+> Only download Froststrap from the [official GitHub repository](https://github.com/Froststrap/Froststrap/releases/latest)
+> or [froststrap.xyz](https://froststrap.xyz). Downloads from anywhere else aren't made by us and may be unsafe.
+
+## System requirements
+
+| System | Requirement |
+| :- | :- |
+| Windows | Windows 10 LTSC, or Windows 11 and later |
+| macOS | macOS 26 (Tahoe) or later |
+| Linux | Most distributions. NixOS is tested through our wrapper |
+
+Froststrap may still work on systems we haven't tested. If something breaks, let us know and we'll try to fix it.
+
+## Windows
+
+You have two options:
+
+- **Installer:** download the `.msi` file from the latest release and run it.
+- **[winget](https://learn.microsoft.com/windows/package-manager/winget/):** open a terminal and run:
+
+  ```sh
+  winget install Froststrap.Froststrap
+  ```
+
+There's no `.exe` installer for Windows, so make sure you pick the `.msi`.
+
+If the installer shows **"Error writing to file"**, see the [FAQ](/docs/faq) for a quick fix.
+
+## macOS
+
+Download the `.pkg` installer that matches your Mac, then open it:
+
+- **Apple Silicon** (M1 and newer): the `arm64` package
+- **Intel**: the `x64` package
+
+Not sure which Mac you have? Click the Apple menu, then **About This Mac**, and look at **Chip** or **Processor**.
+
+## Linux
+
+Pick the package for your distribution:
+
+| Distribution | How to install |
+| :- | :- |
+| Debian, Ubuntu, Linux Mint, Pop!_OS | Download the `.deb` package |
+| Fedora, RHEL, Nobara, Bazzite, Rocky, openSUSE | Download the `.rpm` package |
+| Arch, CachyOS, EndeavourOS, Omarchy | Install from the AUR ([froststrap-bin](https://aur.archlinux.org/packages/froststrap-bin)): `yay -S froststrap-bin` |
+| Any distribution | Download the `.AppImage` |
+| Nix / NixOS | Run `nix run github:Froststrap/Froststrap` |
+
+On Linux, Froststrap runs Roblox through [Sober](https://sober.vinegarhq.org).
+
+## After installing
+
+Open Froststrap once to finish setting it up. After that, joining a game from the Roblox website will open it through Froststrap.
+
+Have a settings file you exported earlier? Open **Settings → Deployment** and click **Import Settings** to load it.

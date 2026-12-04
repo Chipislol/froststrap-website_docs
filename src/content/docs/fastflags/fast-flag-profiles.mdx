@@ -1,0 +1,73 @@
+---
+title: Fast Flag Profiles
+sidebar_position: 3
+---
+
+# Fast Flag Profiles
+
+Profiles let you store named copies of your FastFlag configuration. Use them to keep a backup or switch between different sets of settings.
+
+Open **Settings → FastFlag Settings → FastFlag Editor**, then click **Profiles**. This opens the **Fast Flag Profiles** window.
+
+## Save a profile
+
+1. Choose the **Save** tab.
+2. Enter a profile name.
+3. Click **OK**.
+
+Froststrap saves your entire current flag list, not just the visible search results. Use a unique name if you want to keep an older configuration.
+
+> Saving a profile using an existing name can overwrite that profile without a separate confirmation.
+
+## Load a saved profile
+
+1. Choose the **Load** tab.
+2. Select your saved profile.
+3. Decide whether to enable **Clear FFlags**.
+4. Click **OK**.
+
+When **Clear FFlags** is checked, the selected profile replaces your current list. When it is unchecked, Froststrap merges the profile with the current list. Values from the profile replace existing values with matching names; other flags stay in the list.
+
+Loading a profile saves the resulting FastFlag configuration immediately. Keep a backup before loading if you want to preserve your current settings.
+
+## Preset Flag Lists
+
+The **Preset Flag Lists** tab contains three configurations included with Froststrap:
+
+| Profile | What it changes |
+| :- | :- |
+| Low Quality | Requests graphics quality level 1, simpler meshes, reduced grass, a gray sky, and paused voxel lighting. It sets MSAA to 1 sample. |
+| Balanced Quality | Uses intermediate mesh detail, reduces grass, and sets MSAA to 1 sample. |
+| High Quality | Requests graphics quality level 21, disables DPI-based rendering scaling, and sets MSAA to 4 samples. |
+
+Choose a preset and click **OK** to load it. The presets are intended to give you a starting point, not a guaranteed performance improvement.
+
+> Loading a preset replaces the current list rather than merging it. Export your flags or save a profile first if you want to keep them.
+
+## Manage saved profiles
+
+Select a profile in the **Load** tab to use these actions:
+
+- **Rename:** enter a different name, then click **Rename**. Existing names cannot be reused here. Saved Place ID assignments follow the renamed profile.
+- **Copy:** copies the selected profile's flags as JSON to the clipboard without loading them.
+- **Update:** replaces the selected saved profile with the current FastFlag list.
+- **Delete selected:** deletes the selected saved profile and removes its Place ID assignments.
+
+> **Update** and **Delete selected** change saved profiles directly. They do not show a separate confirmation in the current code.
+
+## Place IDs
+
+The **Place IDs** tab lets you associate a saved profile with one or more Roblox place IDs.
+
+1. Create a profile first if you haven't already.
+2. Open **Place IDs** and select a profile.
+3. Under **Add Place ID**, enter a numeric place ID and click **Add**.
+4. To remove an assignment, select it under **Current Place IDs** and click **Remove Selected**.
+
+Froststrap saves these assignments in its settings as soon as you add or remove them. Duplicate IDs within the same profile are rejected. Clicking **Cancel** does not undo assignments already saved.
+
+> Froststrap saves these assignments, but it doesn't use them yet. Joining a matching place won't switch profiles automatically.
+
+## Using profiles with the allowlist
+
+Loading a profile does not run the editor's allowlist removal prompt. A saved profile can therefore contain flags that Roblox no longer accepts. After loading, review your list and use [Filter List](./allowlist) if you want to remove unsupported entries. Cleaning the current list does not rewrite saved profiles; use **Update** to store the cleaned version.

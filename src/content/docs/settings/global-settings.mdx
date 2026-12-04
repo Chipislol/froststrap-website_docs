@@ -1,0 +1,80 @@
+---
+title: Global Settings
+sidebar_position: 4
+---
+
+# Global Settings
+
+Open **Settings → Global Settings** to edit Roblox's saved user settings, such as graphics, sound and camera sensitivity. This page works with Roblox's GlobalBasicSettings XML file rather than its FastFlags or Froststrap's own settings file.
+
+## Import and export
+
+- **Import:** loads a GlobalBasicSettings `.xml` file. Froststrap checks that it can read the XML and that the root element is `roblox`, then asks for confirmation before replacing your settings.
+- **Export:** saves a copy of the existing settings file. The suggested name is `GlobalBasicSettings_13.xml`. Use this to keep a backup.
+- **Open Roblox Folder:** opens the Roblox client's user data folder, or its installation root if the client is managed externally.
+
+> Import replaces your current global settings. Export a backup first. If importing or exporting fails, close Roblox and try again.
+
+## Set as Read-Only
+
+Turn on **Set as Read-Only** to make the global settings file read-only. Froststrap can still edit and save it, but the purpose of this option is to stop Roblox from overwriting it.
+
+> Read-only also affects ordinary preferences, including sensitivity and volume. Changes you make inside Roblox may not be saved. Turn it off if you want Roblox to save its own settings again.
+
+Froststrap shows a warning when read-only is off and **Fullscreen**, **Max Quality**, **Vignette** or a non-default **Framerate Limit** is active. These settings may be forgotten unless the file is read-only.
+
+## Graphics Settings
+
+| Setting | What it does |
+| :- | :- |
+| Framerate Limit | Sets a custom frame rate cap. Enter `-1` to use the default. Values below 1 are stored as `-1`. |
+| Start Quality | Sets the saved graphics quality level used when joining a game. The slider ranges from 0 to 10. |
+| Fullscreen | Sets Roblox to start in fullscreen. |
+| Max Quality | Enables the saved option for higher multisample anti-aliasing (MSAA) levels. |
+| Vignette | Controls the effect around the edges of the screen. Froststrap updates both related vignette settings. |
+
+Use these controls to set your preferred graphics options before opening Roblox. They do not guarantee a particular frame rate or that every game will honor a setting.
+
+## Audio Settings
+
+Each volume slider ranges from 0 to 1, representing the minimum to the maximum saved volume value.
+
+| Setting | What it does |
+| :- | :- |
+| Master Volume | Changes the main volume level. |
+| Studio Volume | Changes the saved volume setting for Roblox Studio. |
+| Party Volume | Changes the volume for party voice audio. |
+| Voice Chat Volume | Changes the volume for voice chat. |
+
+## Input Settings
+
+- **Sensitivity:** changes the general mouse sensitivity value.
+- **Shift Lock:** sets the saved Shift Lock preference to enabled or disabled.
+- **1st Person Sensitivity:** sets separate X and Y sensitivity values for first-person camera movement.
+- **3rd Person Sensitivity:** sets separate X and Y sensitivity values for third-person camera movement.
+- **Invert Y:** reverses the vertical camera control preference.
+- **Haptic Strength:** sets the controller vibration strength. The slider ranges from 0 to 1.
+
+Use the separate X and Y fields if you want horizontal and vertical camera movement to have different sensitivity values.
+
+## Accessibility & Misc
+
+| Setting | What it does |
+| :- | :- |
+| UI Transparency | Controls how see-through Roblox menu backgrounds are. `1` is Roblox's default; `0` makes backgrounds fully solid, which can make text easier to read. Froststrap only accepts whole numbers here, so use `0` or `1`. |
+| Player List Layout | Chooses between Square and Normal for the player list in the Esc menu. |
+| Text Size | Sets the preferred text size to Small, Medium, Large or Extra Large. |
+| Reduced Motion | Requests fewer Roblox UI animations. This is separate from Disable Animations in Froststrap's Appearance page. |
+| Perf Stats | Enables the saved performance statistics overlay preference. |
+| VR Mode | Enables the saved virtual reality preference. |
+
+## Global Settings Editor
+
+Click **Global Settings Editor** to access the individual settings stored in the user settings section of the XML file. This is useful for a setting that does not have its own control on the main page.
+
+1. Use the **Search settings...** field to find an entry by name.
+2. For an ordinary setting, edit the **Value** column.
+3. For a two-part vector setting, edit **Vector X** and **Vector Y** instead.
+4. Press Enter or leave the field to commit your edit to the settings document.
+
+> The editor accepts raw values. It does not check whether every value is valid for Roblox. Export a backup and only change settings you understand.

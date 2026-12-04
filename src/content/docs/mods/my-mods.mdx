@@ -1,0 +1,81 @@
+---
+title: My Mods
+sidebar_position: 4
+---
+
+# My Mods
+
+Open **Settings → Preset Mods → My Mods** to manage your Roblox file mods. You can keep multiple mods installed, enable only the ones you need, and choose which Roblox client uses each mod.
+
+## Import an existing mod
+
+- **Import Folder** lets you select one or more mod folders.
+- **Import ZIP** lets you select a single ZIP archive.
+- You can also drag folders or ZIP archives onto the page to import them.
+
+A mod must contain at least one of these folders: `content`, `ExtraContent`, or `PlatformContent`. Froststrap checks the selected folder or ZIP contents and one level of nested folders for this structure.
+
+For example, a mod with a replacement cursor might look like this:
+
+```text
+My Cursor Mod/
+  content/
+    textures/
+      Cursors/
+        KeyboardMouse/
+          ArrowCursor.png
+```
+
+Keep the folder structure intact when importing the mod. When importing from outside Froststrap's modifications folder, Froststrap copies the files into its own folder. If the name is already in use, it adds a number to the name.
+
+New imports are enabled by default and target both clients.
+
+## Create an empty mod
+
+Click **Add New Mod** to create an empty mod folder. Select it and click **Open Folder**, then place your replacement files in the appropriate folders. Use the same folder structure as the Roblox assets you want to replace.
+
+## Enable a mod and choose its target
+
+Use the toggle next to a mod to enable or disable it. Disabling a mod keeps its files but excludes that mod from the file application process.
+
+The target dropdown controls which Roblox client receives the mod:
+
+| Target | What it does |
+| :- | :- |
+| **Both** | Applies the mod to Roblox Player and Roblox Studio. |
+| **Player** | Applies the mod to Roblox Player only. |
+| **Studio** | Applies the mod to Roblox Studio only. |
+
+Click **Save** after making changes, then launch the client you want to use.
+
+File mods work on Windows and macOS. On Linux, Froststrap places Roblox Player mods in Sober's asset overlay folder. Sober runs the Android version of Roblox, so a mod made for the desktop version only works there if Android Roblox uses the same file.
+
+## Mod priority
+
+Mods can replace the same file. Froststrap processes enabled mods in descending priority-number order, so the mod with the smaller priority number wins a normal file conflict between mods in this list.
+
+Use the up and down arrows beside a mod to reorder it. The top mod has priority 1. Move the mod you prefer above another one if both replace the same file.
+
+For example, if two mods replace the same cursor, the mod at priority 1 wins over the one at priority 2, provided both are enabled and target the current client.
+
+Preset mods (and files placed directly in the mods folder) are applied after the mods in this list, so they win over any mod here that replaces the same file.
+
+## Selected Mod Action
+
+Select a mod to use these actions:
+
+| Action | What it does |
+| :- | :- |
+| **Rename** | Changes the name of the mod and its folder. Enter the new name before clicking the button. |
+| **Export** | Saves the mod's folder contents as a ZIP archive. |
+| **Preview Font** | Opens a preview of icons for mods that include compatible color information. |
+| **Delete** | Deletes the mod folder after you confirm. |
+| **Open Folder** | Opens the selected mod's folder. |
+
+**Preview Font** is only available when the mod has an `info.json` file containing recognized color information. In **Font Preview**, you can switch between Regular and Filled icon variants. The preview uses sample icon glyphs and the mod's color information.
+
+> **Delete** permanently removes the mod's folder and its files. Export a copy first if you want to keep it. Disabling the mod is a better choice if you only want to stop using it temporarily.
+
+## If a mod does not work
+
+Check that the mod is enabled, targets the client you launched, and has the expected folder structure. If another managed mod replaces the same file, try changing their priority. Save your changes and launch Roblox again.

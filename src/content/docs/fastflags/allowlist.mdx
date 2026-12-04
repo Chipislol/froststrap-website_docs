@@ -1,0 +1,48 @@
+---
+title: FastFlag Allowlist and Filter List
+sidebar_position: 4
+---
+
+# FastFlag Allowlist and Filter List
+
+Roblox controls which FastFlags you can override locally. On September 29, 2025, Roblox [announced an allowlist](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569?u=chipchipchippie1128) to reduce misuse and improve client stability.
+
+## What is the allowlist?
+
+The allowlist is a set of flag names that Roblox accepts from local client configuration. Flags outside it are ignored by Roblox Player, even if they are saved in Froststrap.
+
+Roblox can change the list over time. A flag that worked before may stop working. See [Roblox's official announcement](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569?u=chipchipchippie1128) for the policy and the initially published list.
+
+Roblox states that the restriction does not apply to Roblox Studio. This does not mean Froststrap's editor has separate allowlist rules for Studio.
+
+## How Froststrap checks flags
+
+Froststrap reads its allowlist data from its remote configuration. It normally checks the remote configuration's signature and can fall back to locally stored configuration data when a download fails. The editor compares flag names against that data, ignoring capitalization.
+
+When you add a flag or import JSON, Froststrap checks the added or imported names. If names are missing from its list, it asks whether to remove them. Keeping an entry does not make Roblox accept it.
+
+The check is based on names, not values. A flag appearing on the list does not guarantee that every value works, or that it will have an effect in every game.
+
+## Filter List (Clean List)
+
+**Filter List** is the button in the current English interface. You may also see it called **Clean List** in Froststrap's README.
+
+Use it to remove flags that are no longer on Froststrap's copy of the allowlist, especially after loading an old profile.
+
+1. Open **Settings → FastFlag Settings → FastFlag Editor**.
+2. (Optional) Click **Export JSON** to keep a backup of your current configuration.
+3. Click **Filter List**.
+4. Review the result. Froststrap reports how many names were marked for removal, or tells you it found no invalid flags.
+5. Check the remaining list, then click **Save** in Settings to keep the changes.
+
+The cleanup checks the entire current list, including preset flags and entries hidden by a search. It does not change saved profiles or repair incorrect flag values. It does not add missing flags. You can use Ctrl+Z in the editor to undo the cleanup before saving, if the undo history is still available.
+
+> Filter List does not ask for confirmation before removing entries. If the allowlist data is unavailable or cannot be decoded, the current code may treat the list as empty and remove all your flags. Export a backup first. If the result looks wrong, undo the change and avoid saving it until you have checked the list.
+
+## Why isn't my FastFlag working?
+
+Check that **Allow Froststrap to Manage FastFlags** is enabled and that you saved your changes. Then check whether Roblox still allows the flag. Froststrap can store a name even when Roblox ignores it.
+
+If a permitted flag has no visible effect, its value or behavior may depend on the game, the operating system, or the Roblox client version.
+
+Froststrap cannot make Roblox accept a restricted local override simply by storing it. If you want Roblox to allow a particular flag, Roblox's announcement recommends submitting a [feature request](https://devforum.roblox.com/c/feature-requests/engine-features?u=chipchipchippie1128) explaining why it would be useful.

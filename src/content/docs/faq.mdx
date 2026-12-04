@@ -1,40 +1,144 @@
 ---
-sidebar_position: 2
+sidebar_position: 5
 ---
 
 # Frequently Asked Questions
 
-Find answers to common questions about Froststrap.
+Answers to the questions we get asked most. If yours isn't here, see [Getting Help](/docs/getting-started/getting-help).
 
+## Safety and accounts
 
-## Is Froststrap safe to use?
+### Is Froststrap safe to use?
 
-Yes, Froststrap is completely safe to use.
-It's open source, regularly updated, and doesn't contain unwanted software.
-Make sure to always download from official sources.
+Yes. Froststrap is free and open source, so anyone can check what it does.
 
-## How do I install Froststrap?
+It's a launcher: it sets things up *before* Roblox starts, then launches Roblox normally. It doesn't inject code into Roblox, change Roblox's memory while it runs, or modify Roblox's program files. That's why it doesn't trigger Hyperion (Byfron), Roblox's anti-cheat.
 
-Installing Froststrap is easy!
-Simply download the latest installer from our official GitHub,
-run it and you're finished.
+Only download Froststrap from the [official GitHub repository](https://github.com/Froststrap/Froststrap/releases/latest) or [froststrap.xyz](https://froststrap.xyz).
 
-## Can I customize the appearance?
+### Can I get banned for using Froststrap?
 
-Absolutely! Froststrap offers extensive customization options including themes,
-color schemes, and layout configurations. You can even create your own custom themes.
+Not for using Froststrap itself. Roblox has said [on its Developer Forum](https://devforum.roblox.com/t/welcoming-byfron-to-roblox/2018233/693?u=chipchipchippie1128) that bootstrappers are fine as long as they don't modify the running Roblox client. The warnings and bans people have seen came from tools that do: forks that bundle exploits, and "FastFlag bypassers" that write to Roblox's memory.
 
-## Does Froststrap work on all operating systems?
+In short: **no client or memory modification = safe. FastFlag bypassing = client modification = not safe.**
 
-Yes- (*to an extent*)! We have support for Windows 10 LTSC+, macOS and any form of Linux.
+If you were banned while using Froststrap, it came from something else running alongside it. Froststrap can't ban you.
 
-## How do I report a bug or request a feature?
+### How can I trust the Account Manager?
 
-You can report bugs or request features through our Discord or GitHub repository.
+Your Roblox login tokens (`.ROBLOSECURITY` cookies) are stored only on your computer. Froststrap only sends them to Roblox's own servers, never to anyone else.
 
-Simply open an issue with a detailed description of the bug or your feature request.
+### Why was multi-instancing removed?
 
-## Is Froststrap free?
+Roblox treats running several Roblox clients at once as exploiting and has been working to block it. Froststrap no longer offers the feature, and we can't help with it.
 
-Yes, Froststrap is completely free and open source.
-You can use it without any limitations or hidden costs.
+### My antivirus says Froststrap is a threat/virus
+
+It's a false positive. Launchers download and start other programs, which some antivirus products treat as suspicious. Make sure you downloaded Froststrap from the [official repository](https://github.com/Froststrap/Froststrap/releases/latest) or [froststrap.xyz](https://froststrap.xyz), then add an exception for it in your antivirus.
+
+## Installing and launching
+
+### The installer says "Error writing to file" for froststrap.exe
+
+This means the installer couldn't replace your old copy of Froststrap.
+It usually happens because Froststrap is still running in the background,
+or because your antivirus is scanning the file.
+
+1. Click **Cancel** to close the installer.
+2. Close Roblox, then end every `froststrap.exe` in Task Manager.
+3. Delete `%LocalAppData%\Froststrap\current\froststrap.exe`.
+   This doesn't remove your settings.
+4. Run the installer again.
+
+If it keeps happening, check your antivirus quarantine for `froststrap.exe`
+and add an exception for Froststrap.
+
+### I keep getting signed out when launching through Froststrap
+
+Close Roblox, then delete `RobloxCookies.dat` from `%LocalAppData%\Roblox\LocalStorage` and sign in again. This fixes it most of the time.
+
+### I get error 403 every time I launch Roblox
+
+Roblox's servers are refusing to let your client sign in or connect. Common causes:
+
+- The Roblox app is signed in to a moderated or banned account while you launch a different account from the website.
+- Old or broken sign-in cookies in `%LocalAppData%\Roblox` or in your browser.
+- A VPN or proxy whose IP address Roblox has flagged or rate-limited.
+- Security software blocking Roblox's sign-in requests.
+
+### "Your version of Roblox may be out of date" (error code 280)
+
+Roblox only lets the current version join games. Error 280 means you launched an older one. Roblox checks this on its own servers, so there is no setting, FastFlag or workaround in Froststrap that gets past it.
+
+This usually happens when you:
+
+- left **Override Player Version** on with an old version hash
+- turned off **Roblox Upgrades**, so Froststrap keeps launching an old version
+- picked an old or unusual **Player Channel**
+
+To get back on the current version:
+
+1. Close Fleasion completely, including from the system tray, if you use it.
+2. Open **Settings → Deployment**.
+3. Turn **Override Player Version** off.
+4. Turn **Roblox Upgrades** on.
+5. Set **Player Channel** back to `production`.
+6. Turn on **Force Roblox Reinstallation**, then click **Save and Launch**.
+
+FastFlags that stopped working after an update are blocked by Roblox, not broken in Froststrap. See [Why isn't my FastFlag working?](/docs/fastflags/allowlist#why-isnt-my-fastflag-working).
+
+### Roblox exits to the desktop when I leave a game
+
+That's the **Close To Desktop** option. Open **Settings → Integrations**, find it under **Activity Tracking**, and turn it off if you'd rather go back to the Roblox app.
+
+## FastFlags
+
+### Why are there so few FastFlags?
+
+Roblox added an [allowlist](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569?u=chipchipchippie1128) that blocks most FastFlags, to stop exploitable flags and flags that cause bugs. Flags not on the list are ignored. See [the allowlist](/docs/fastflags/allowlist) for how Froststrap handles it.
+
+### Does the allowlist apply to Roblox Studio?
+
+No. It only applies to Roblox Player, so you can still use any FastFlag in Studio.
+
+### Can FastFlags lower my ping or boost my FPS?
+
+They can't lower ping. So-called "ping flags" can at best steady an already very unstable connection. Some flags can help FPS a little, especially at high render distances, but results vary from game to game.
+
+### I enabled some FastFlags and now my lighting is broken
+
+You most likely turned on **Pause Voxelizer** (`DFFlagDebugPauseVoxelizer`). Turn it off in **Settings → FastFlag Settings**.
+
+### Can I make textures blurry or remove them completely?
+
+You can lower texture quality with **Texture Quality** in [FastFlag Settings](/docs/fastflags/fastflag-settings). Removing textures completely isn't possible through Froststrap. Other tools claim to do it, but we can't verify their safety.
+
+## Integrations
+
+### Discord isn't showing my activity
+
+Check that:
+
+- You're using the Discord **desktop app**. Discord in a browser doesn't support Rich Presence.
+- **Share your detected activities with others** is on in Discord's **Activity Privacy** settings.
+- **Enable Activity Tracking** and the matching Rich Presence switch are on in **Settings → Integrations**.
+
+For **Roblox Studio**, also check that `FroststrapStudioRPC.rbxmx` is in Studio's `Plugins` folder (`%LocalAppData%\Roblox\Plugins` on Windows) and that **Allow HTTP Requests** is on in Studio. The plugin sends your activity to Froststrap over a local connection.
+
+## Other
+
+### Can I customize the appearance?
+
+Yes. You can pick a theme, use your own colors or a background image, and design your own launch screen. See [Appearance](/docs/settings/appearance).
+
+### Which operating systems are supported?
+
+Windows 10 LTSC or Windows 11 and later, macOS 26 or later, and Linux. See [Installing Froststrap](/docs/getting-started/installing) for details.
+
+### Is Froststrap free?
+
+Yes, it's completely free and open source, with no limits or hidden costs.
+
+### How do I report a bug or suggest a feature?
+
+Ask in the support channel on our [Discord](https://discord.gg/froststrap-studio-1364660238963179520), or open an issue on [GitHub](https://github.com/Froststrap/Froststrap/issues). See [Getting Help](/docs/getting-started/getting-help) for what to include.

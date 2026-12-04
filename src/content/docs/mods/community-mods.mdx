@@ -1,0 +1,58 @@
+---
+title: Community Mods
+sidebar_position: 2
+---
+
+# Community Mods
+
+Open **Settings → Preset Mods → Community Mods** to browse the mod catalog. You can download mods without importing a ZIP yourself.
+
+## Find a mod
+
+The catalog shows each mod's name, author, and thumbnail when available. Use the category buttons to narrow the list:
+
+- **All**
+- **Color Mods**
+- **Custom Themes**
+- **Misc Mods**
+- **Skybox**
+- **Cursor**
+- **Avatar Editor**
+
+The **Search Mods...** field is designed to match names and authors, regardless of capitalization.
+
+Use the information button on a mod card to open its details. Color mods also have a glyph preview showing sample icons with the mod's colors.
+
+## Download a mod
+
+1. Find the mod you want.
+2. Click **Download**.
+3. Wait for the installation message.
+4. For a Roblox file mod, open [My Mods](/docs/mods/my-mods) to manage it.
+
+Newly downloaded Roblox mods are enabled and target both Roblox Player and Roblox Studio. If you download a replacement for an existing mod, Froststrap enables that entry again and keeps its existing target and priority.
+
+Froststrap downloads the archive over HTTPS and checks its SHA-256 checksum against the catalog before installing it. A missing or mismatched checksum prevents installation.
+
+> A matching checksum confirms that the archive matches the catalog entry. It does not guarantee that a mod is safe, compatible, or free of bugs.
+
+## Downloading a mod with the same name
+
+If a folder with the mod's name already exists, Froststrap asks whether to overwrite it.
+
+- **Yes** deletes the old folder and installs the downloaded version in its place.
+- **No** installs the download in a separate folder with a number added to its name.
+
+> Choose **No** if you want to keep the original files. Overwriting deletes the old folder.
+
+## Custom Themes
+
+A download from **Custom Themes** is different from a Roblox file mod. Froststrap installs it in its custom themes folder, selects it, and changes the bootstrapper style to the custom dialog style. It saves these settings automatically.
+
+These themes are not added to **My Mods**. The overwrite prompt works the same way as it does for regular community mods.
+
+## If a download fails
+
+Read the error shown by Froststrap. If the checksum is missing or does not match, do not try to bypass the check. Report the problem so the catalog entry can be fixed.
+
+If a mod installs but does not look right, check its target and priority in **My Mods** before trying again.

@@ -1,0 +1,83 @@
+---
+title: Integrations
+sidebar_position: 1
+---
+
+# Integrations
+
+Open **Settings → Integrations** to manage features that work alongside Roblox.
+
+## Activity Tracking
+
+Turn on **Enable Activity Tracking** to let Froststrap read Roblox logs and detect when you join or leave a game. Features that use this information need Froststrap to remain running in the system tray or menu bar.
+
+## Discord Rich Presence
+
+Rich Presence (RPC) lets Discord display information about what you're doing. Keep the Discord desktop app running to use it.
+
+To share your Roblox activity, turn on **Enable Activity Tracking**, then turn on **Player** under **Discord Rich Presence**.
+
+| Setting | What it does |
+| :- | :- |
+| Custom Status Display | Uses the activity details, such as the game name, as the Discord status instead of the default Roblox activity name. |
+| Allow Activity Joining | Adds a server join button when the type of server supports it. |
+| Show Roblox Account | Shows the avatar, display name, and username of the Roblox account you're using. |
+
+Turn on **Froststrap RPC** if you want Discord to show your activity in Froststrap itself, including the page or dialog you have open. This is a separate switch from **Player** and **Studio**.
+
+> If you don't want others to see which Roblox account you're using or join your server from Discord, leave **Show Roblox Account** and **Allow Activity Joining** off. Turning off the join button does not change Roblox's own server permissions.
+
+## Studio Rich Presence
+
+Under **Discord Rich Presence**, turn on **Studio**. Froststrap will ask whether you want to install its Studio RPC plugin. Choose **Yes** to allow it. The plugin sends information about your work to Froststrap over a local connection, so **Allow HTTP Requests** must be on in Studio.
+
+| Setting | What it does |
+| :- | :- |
+| Dynamic Thumbnail | Changes the Discord activity image to match the type of script you're editing. |
+| Editing Info | Includes information about the script you're working on. |
+| Workspace Info | Includes the current workspace name. |
+| Show Testing | Shows a play icon when you're testing a game. |
+| Join Button | Adds a link to the game page when the place is public and has a valid place ID. |
+
+Froststrap removes its RPC plugin when you turn off **Studio** or **Enable Activity Tracking**. You can disable individual options if you want to share less information about your work.
+
+## Playtime Counter
+
+Turn on **Playtime Counter** under **Activity Tracking** to see how long Roblox has been running. Open the Froststrap tray or menu bar menu while Roblox is running.
+
+- **Total** shows the elapsed time tracked by the current Froststrap menu session.
+- **Game** shows the time since you joined your current game.
+- **Studio** shows the time since the current Studio place timer started.
+
+The timer updates every second. **Total** is not a lifetime count of time spent on your Roblox account.
+
+## Auto Rejoin
+
+Turn on **Auto Rejoin** under **Activity Tracking** if you want Froststrap to try to reconnect after an inactivity or network disconnection.
+
+When Froststrap detects one of the supported disconnection reasons, it waits briefly and attempts to rejoin the server you were in. It also closes the old Roblox process.
+
+> Auto Rejoin does not handle every type of disconnection. Rejoining is not guaranteed if the server is no longer available.
+
+## Close To Desktop
+
+Turn on **Close To Desktop** under **Activity Tracking** to make Roblox close completely when you leave a game, instead of going back to the Roblox app. It needs **Enable Activity Tracking**.
+
+> This can break some Roblox app features that expect the app to stay open.
+
+## Double-Click Action
+
+On Windows and Linux, **Double-Click Action** chooses what opens when you double-click Froststrap's system tray icon while Roblox is running: **Server Information**, **Game History**, or **None**.
+
+## Disable Roblox Features
+
+These options are available on Windows.
+
+- **Disable Roblox Screenshots** prevents Roblox from saving screenshots through its built-in screenshot feature.
+- **Disable Roblox Recording** does the same for Roblox's built-in video recording feature.
+
+Use these options if you prefer not to use Roblox's capture tools. The corresponding Roblox capture hotkeys will no longer work as intended. These settings do not disable other screenshot or recording applications.
+
+Froststrap blocks the Roblox capture folders in your Pictures and Videos folders. If a capture folder contains files, Froststrap attempts to move it to a folder named `Roblox (Before Blocking)` before blocking it. Turning the setting off attempts to restore that backup.
+
+> Back up any important screenshots or recordings before changing these settings, especially if a folder named `Roblox (Before Blocking)` already exists.

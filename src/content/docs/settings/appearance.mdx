@@ -1,0 +1,127 @@
+---
+title: Appearance
+sidebar_position: 3
+---
+
+# Appearance
+
+Open **Settings → Appearance** to change how Froststrap and its bootstrapper look. On Windows, you can also customize the Roblox window.
+
+## App Themes
+
+**App Themes** changes the look of the Froststrap interface.
+
+| Theme | What it does |
+| :- | :- |
+| System default | Uses the light or dark theme based on your system's preference. |
+| Dark | Uses the dark theme. |
+| Light | Uses the light theme. |
+| Custom Color | Lets you create a background using your own colors. |
+| Image | Uses a picture as the background. |
+
+## Custom colors and gradients
+
+Select **Custom Color** under **App Themes** to customize the background.
+
+- **Angle:** sets the direction of the gradient, from 0 to 360 degrees.
+- **Colors:** lists the colors in your gradient. Each **Offset** is a position between 0 (the start) and 1 (the end).
+- **Add Color:** adds another color to the gradient.
+- **Color Picker:** lets you choose a color for a stop.
+- **Remove:** removes a color. At least one color must remain.
+- **Reset to Default:** restores the original gradient colors and angle.
+
+Use a single color for a simple background, or add several colors for a gradient. Under **Share Colors**, click **Export** to save the gradient to a `.json` file. Click **Import** to load a gradient from a file. The file contains the colors, their offsets and the angle, not your entire Froststrap configuration.
+
+## Background images
+
+Select **Image** under **App Themes**, then click **Browse** next to **Background Image** to choose a picture. Use **Clear** to remove the selected image.
+
+**Stretch Mode** controls how the picture fits the window:
+
+| Mode | What it does |
+| :- | :- |
+| None | Keeps the image at its original size. |
+| Fill | Stretches the image to fill the available area. This can distort it. |
+| Uniform | Fits the whole image while preserving its proportions. |
+| Uniform to Fill | Fills the area while preserving proportions. Parts of the image may be cropped. |
+
+Use **Opacity** to make the background more or less visible. Lower it if the picture makes text hard to read.
+
+## Accent Color and animations
+
+**Accent Color** changes the accent used throughout Froststrap. Select **System default** to use the system accent, or **Custom** to choose your own. In **Custom accent color**, enter a color value or use **Color Picker**.
+
+Turn on **Disable Animations** if you prefer a simpler interface or want to reduce the work spent on UI animations. The setting is applied when changed.
+
+## Window Backdrop
+
+**Window Backdrop** changes the effect behind Froststrap windows. The option is shown on Windows and macOS, not Linux.
+
+| System | Available choices |
+| :- | :- |
+| Windows | None, Acrylic (build 17763 or later), Mica (build 22000 or later) |
+| macOS | None, Blur |
+
+Choose **None** to disable the backdrop effect. Froststrap filters the list based on your operating system.
+
+> The setting's description recommends the dark theme and an app restart. Froststrap also attempts to update open windows immediately when you change the backdrop. The actual effect depends on your system.
+
+## Language
+
+Use **Language** to choose the language used by Froststrap. **System default** lets Froststrap choose based on your system. Relaunch Froststrap after changing the language. Some text may not have a translation yet.
+
+## Fonts
+
+There is no font selector on the Appearance page.
+
+To change Roblox's preferred text size, open **Settings → Global Settings** and use **Text Size**. See [Global Settings](./global-settings).
+
+To replace supported Roblox game fonts, open **Settings → Preset Mods** and find **Custom Game Font**. Click **Choose Font...** to select a `.ttf`, `.otf` or `.ttc` file. Use **Remove Applied Font** to remove the custom font. This changes Roblox font assets, not the font used by Froststrap's settings interface.
+
+## Roblox window (Windows only)
+
+**Window Manipulation** lets Froststrap change the Roblox window. It requires **Enable Activity Tracking** to be turned on. Once enabled, you can use these settings:
+
+- **Roblox title:** sets the window title to text you choose.
+- **Roblox icon:** chooses the icon used for the Roblox window.
+- **Title Change:** uses the current game's name as the window title.
+- **Player Counter:** adds a player count to the game title. This requires **Title Change**.
+- **Icon Change:** uses the current game's icon for the Roblox window.
+
+> Turning off Window Manipulation resets the custom Roblox title and icon and disables the automatic title and icon changes.
+
+## Bootstrapper Style
+
+The bootstrapper is the launch window shown while Froststrap prepares Roblox. Use **Bootstrapper Style** to pick its look:
+
+- Froststrap (Glass)
+- Froststrap (Opaque)
+- Froststrap (Classic)
+- Roblox (~2025)
+- Fake Byfron (~2023)
+- Fake Byfron (No Logo)
+- Custom
+
+Click **Preview** to see the selected launch screen without starting a normal Roblox launch.
+
+## Custom bootstrapper themes
+
+Select **Custom** under **Bootstrapper Style** to manage your own launch screens. These themes are separate from **App Themes**.
+
+Click **New** and choose **Create New** to start from a template. Enter a name, choose **Blank** or **Simple**, and click **OK**. To use an existing theme archive instead, choose **Import**, click **Import from file** and select a `.zip` file containing a `Theme.xml` file.
+
+Select a theme from the list to manage it:
+
+- **Rename:** changes its name.
+- **Edit:** opens the theme in an external editor.
+- **Preview:** displays the custom launch screen.
+- **Export:** saves the selected theme as a `.zip` archive.
+- **Delete:** removes the selected theme.
+
+**Theme Cycling** switches between selected custom launch screens. Enable it and tick the themes you want to include. Under **Frequency**, choose **Every Launch**, **Minutes**, **Hours** or **Days**. Set **Interval** for a time-based frequency. Froststrap checks whether to switch themes when launching; it does not continuously change the open settings window.
+
+## Other bootstrapper options
+
+- **Bootstrapper Icon:** chooses the icon for Froststrap's bootstrapper. When a custom icon is selected, you can browse for an `.ico`, `.png`, `.jpg`, `.jpeg` or `.bmp` file.
+- **Show bootstrapper information:** displays version and channel details in launch screen styles that support it.
+- **Bootstrapper Title:** changes the text used as the bootstrapper's title.

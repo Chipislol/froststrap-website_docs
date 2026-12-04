@@ -1,0 +1,80 @@
+---
+title: Preset Mods
+sidebar_position: 1
+---
+
+# Preset Mods
+
+Open **Settings → Preset Mods** to change Roblox's appearance and sounds. You can use a built-in preset or choose your own files.
+
+Click **Save** after changing the presets, then launch Roblox to see the changes.
+
+## Other mod pages
+
+- [Community Mods](/docs/mods/community-mods): browse and download mods made by the community.
+- [Mod Generator](/docs/mods/mod-generator): make a mod using your own colors.
+- [My Mods](/docs/mods/my-mods): import, organize, and manage file mods.
+
+**Open Preset Mods Folder** opens the folder where Froststrap stores modifications. On Windows, **Manage Compatibility Settings** opens the installed Roblox Player executable's Compatibility tab. Roblox Player must be installed for this to work.
+
+## Presets
+
+| Setting | What it does |
+| :- | :- |
+| **Use Old Avatar Editor Background** | Replaces the avatar editor background with the older background included with Froststrap. Turn it on if you prefer the old look. |
+| **Mouse Cursor** | Changes the mouse cursor using a built-in design. |
+| **Preferred Emoji Type** | Replaces the emoji font with a different style. |
+
+For **Mouse Cursor**, the alternate designs are **~2006 (Cartoony)**, **~2013 (Angular)**, **Black and White Dot**, and **Purple Cross**.
+
+For **Preferred Emoji Type**, you can choose **Default (Twemoji)**, **Windows 8**, **Windows 10**, **Windows 11**, or **Catmoji**. Non-default emoji fonts may need to be downloaded. If the download fails, try again later.
+
+## Custom Game Font
+
+Use this setting if you want Roblox text to use a font from your computer.
+
+1. Click **Choose Font...**.
+2. Select a `.ttf`, `.otf`, or `.ttc` file.
+3. Click **Save**.
+
+Froststrap checks the file header before accepting the font. Click **Remove Applied Font** and save again to remove the custom font override.
+
+`.ttf` and `.otf` fonts both work: Roblox includes `.otf` fonts of its own and detects the format from the file itself, not its name. For a `.ttc` collection, Roblox most likely uses only the first font inside it.
+
+## Custom Death Sound
+
+Click **Choose Sound...** and select an `.ogg` audio file. Froststrap copies it into the modifications folder as `oof.ogg`.
+
+To remove the replacement, click **Remove Custom Death Sound**.
+
+## Custom Cursor Features
+
+Expand **Custom Cursor Features** to find these options:
+
+- **Custom Cursor**: click **Choose Cursor...** to use the same image for the regular, far, and text-selection cursors. Click **Remove Custom Cursor** to remove those replacements.
+- **Custom Shift Lock**: click **Choose Shift Lock...** to replace the Shift Lock cursor. Click **Remove Custom Shift Lock** to remove that replacement.
+
+The file picker accepts `.png`, `.ico`, `.cur`, and `.ani` files. Froststrap converts supported images to PNG. An invalid or unsupported image will be rejected.
+
+## Custom Cursor Set
+
+Cursor sets let you keep several designs without having to select every image again each time.
+
+Click **New** to create a set, select it, and use **Browse** beside each cursor to choose its image. You can set the Shift Lock, regular arrow, far arrow, and text-selection cursors separately. **Remove** clears the selected cursor image from the set.
+
+| Action | What it does |
+| :- | :- |
+| **Rename** | Changes the set's name. |
+| **Delete** | Removes the selected set. |
+| **Apply Set** | Copies the set's cursor images into the preset mods folder. |
+| **Fetch Set** | Copies the current cursor replacement files into the selected set. |
+| **Import Set** | Loads matching cursor PNG files from a ZIP archive into the selected set. |
+| **Export Set** | Saves the selected set as a ZIP archive. |
+
+> **Apply Set** replaces the existing preset cursor files. **Fetch Set** clears the existing cursor images in the selected set before copying the current replacements. Export a set first if you want to keep a backup.
+
+## If a mod does not appear
+
+Check whether another mod changes the same files in **My Mods**. Also check whether the preset was saved before launching Roblox.
+
+Preset mods are file mods, so they work wherever [My Mods](/docs/mods/my-mods) work. See that page for the Linux (Sober) limits.

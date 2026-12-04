@@ -1,0 +1,55 @@
+---
+title: Mod Generator
+sidebar_position: 3
+---
+
+# Mod Generator
+
+Open **Settings → Preset Mods → Mod Generator** to make a color mod. You can recolor Roblox icons and other supported assets, preview the colors, and install the result or save it as a ZIP file.
+
+## Style Preview
+
+Use **Icon Set** to choose which icon style to preview. This changes the preview, not the set of assets selected for generation.
+
+## Appearance
+
+Under **Colors**, enter a hexadecimal color such as `#37ADD9`, or use **Color Picker** to select one.
+
+- For a single color, keep one color in the list. Click **Remove** beside the extra colors.
+- For a gradient, keep at least two colors. Click **Add Color** to add another color.
+- **Offset** controls where a color sits in the gradient. `0` is the start and `1` is the end.
+- **Angle** controls the direction of the gradient, from 0 to 360 degrees.
+- **Bands** controls gradient quality. More bands can improve the result but make generation slower. The default is 32.
+
+The slider goes up to 64.
+
+## Mod Options
+
+| Setting | What it does |
+| :- | :- |
+| **Apply to Cursors** | Includes mouse cursors in the recoloring. |
+| **Apply to Shift Lock** | Includes the Shift Lock cursor. |
+| **Apply to Emote Wheel** | Includes the emote wheel. |
+| **Don't color the play icon** | Leaves the small and large play icon glyphs out of the recoloring. |
+| **Roblox Icon (Optional)** | Supplies a custom image for the Roblox icon. |
+| **Custom Spinner (Optional)** | Supplies a custom image for the spinner. |
+
+For either optional image, click **Select** to choose a file or **Clear** to remove the selection.
+
+Both images can be PNG, JPEG, GIF, BMP or WebP.
+
+## Generate and install a mod
+
+1. Choose your colors and mod options.
+2. Leave **Add to My Mods** turned on.
+3. Enter a **Mod Name (Optional)** if you want to name the mod yourself. If left blank, Froststrap chooses an available name starting with `Generated Mod`.
+4. Click **Generate**.
+5. When generation finishes, open [My Mods](/docs/mods/my-mods).
+
+The generator can download required assets and shows progress while preparing and recoloring files. A newly generated mod is enabled, targets both Roblox Player and Roblox Studio, and is placed at priority 1. Other mods move down the priority list.
+
+## Save a mod as a ZIP
+
+Turn off **Add to My Mods** before clicking **Generate**. Froststrap will ask where to save the ZIP after generation. You can import the archive later using **Import ZIP** in **My Mods**.
+
+> Generating a mod does not change an already running Roblox session. Launch Roblox again to test the result.

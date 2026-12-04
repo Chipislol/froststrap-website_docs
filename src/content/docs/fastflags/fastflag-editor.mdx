@@ -1,0 +1,71 @@
+---
+title: FastFlag Editor
+sidebar_position: 2
+---
+
+# FastFlag Editor
+
+The FastFlag Editor lets you view and change individual FastFlags. You can also import a list of flags, export your own list, and remove flags you no longer need.
+
+Open **Settings → FastFlag Settings**, then click **FastFlag Editor**. The page opens inside Settings.
+
+> Only use flag names and values you understand. Roblox can ignore unsupported flags, and changing engine settings can cause problems. Keep a backup of your current list.
+
+## Add a single FastFlag
+
+1. Click **Add New**.
+2. Choose **Add single**.
+3. Enter the flag's full **Name** and its **Value**.
+4. Click **OK**.
+
+If the name already exists, the editor does not replace its value. Edit the existing entry instead. Froststrap checks the flag name against its copy of the Roblox allowlist. If it is missing, you will be asked whether to remove it. See [the allowlist](./allowlist) for details.
+
+## Import a list of FastFlags
+
+1. Click **Add New** and choose **Import JSON**.
+2. Paste a JSON object containing flag names and values, or click **Import from file** to choose a `.json` or `.txt` file containing JSON.
+3. Click **OK**.
+
+For example, this JSON requests one MSAA sample and disables the texture quality override:
+
+```json
+{
+    "FIntDebugForceMSAASamples": "1",
+    "DFFlagTextureQualityOverrideEnabled": "False"
+}
+```
+
+You can also drag & drop a JSON or TXT file directly onto the editor. The editor adds new flags to your existing list. If an imported name already exists, it asks whether to replace the existing value. Choose **Yes** to overwrite conflicts or **No** to keep the old values while importing new entries.
+
+After importing, Froststrap checks the imported names against its allowlist data and may ask whether to remove unsupported entries.
+
+> Accepting the removal prompt can also remove an existing flag with the same name, even if you chose not to overwrite its value earlier.
+
+## Find and edit flags
+
+Use **Search** to find flags by name. The search ignores differences in capitalization. **Total Flags** shows the number of entries matching the current search.
+
+Double-click a cell in **Name** or **Value** to edit it. Press Enter or click away to finish the edit. You cannot rename a flag to an empty name or a name that already exists.
+
+Turn on **Show Preset Flags** to display the **Presets** column. A check mark identifies a flag used by a Froststrap preset; a cross means it is not part of that preset mapping. This is not an allowlist indicator. The toggle does not hide or remove entries.
+
+## Remove flags
+
+- **Delete selected:** removes the selected rows. You can select more than one row.
+- **Delete All:** asks for confirmation, then clears the full list, even if a search is active.
+- **Filter List:** removes entries missing from Froststrap's allowlist data. See [the allowlist and Filter List](./allowlist) before using it.
+
+Use Ctrl+Z to undo and Ctrl+Y to redo changes when the editor receives these shortcuts. The editor maintains an in-memory history of changes.
+
+## Copy or export your list
+
+- **Copy All:** copies your full configuration as JSON to the clipboard.
+- **Export JSON:** opens a file-saving dialog for the full configuration. The suggested file name is `FroststrapExport.json`.
+
+Both actions include all current flags, not just the entries shown by your search. Export a copy before making large changes.
+
+## Save your changes
+
+Click **Save** in the main Settings window to store ordinary editor changes. Make sure **Allow Froststrap to Manage FastFlags** is enabled in [FastFlag Settings](./fastflag-settings) if you want Froststrap to apply its managed configuration.
+
+Click **Profiles** to open [Fast Flag Profiles](./fast-flag-profiles) and save or load a named configuration.
